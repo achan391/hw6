@@ -19,7 +19,18 @@ struct MyStringHash {
     // hash function entry point (i.e. this is h(k))
     HASH_INDEX_T operator()(const std::string& k) const
     {
-        // Add your code here
+        unsigned long long groups[5] = {};
+        unsigned long long result = 0;
+        int end = k.size();
+        for(int group = 4; group >= 0 && end > 0; group--){
+            int start = end > 6 ? end - 6 : 0;
+            for(int pos = start; pos < end; pos++){
+                groups[group] = groups[group] * 36 + letterDigitToNumber(k[pos]);
+            }
+            result += rValues[group] * groups[group];
+            end = start;
+        }
+        return result;
 
 
     }
@@ -27,7 +38,13 @@ struct MyStringHash {
     // A likely helper function is to convert a-z,0-9 to an integral value 0-35
     HASH_INDEX_T letterDigitToNumber(char letter) const
     {
-        // Add code here or delete this helper function if you do not want it
+        if(letter >= '0' && letter <= '9'){
+            return 26 + letter - '0';
+        }
+        if(letter >= 'A' && letter <= 'Z'){
+            return letter - 'A';
+        }
+        return letter - 'a';
 
     }
 
